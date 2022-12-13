@@ -1,8 +1,10 @@
 Welcome to the AndroidHandler wiki!
 
-一、Handler的sendMessage和post的区别
+# 一、Handler的sendMessage和post的区别
 
 参考：https://www.jianshu.com/p/43d6cd7b06f1
+
+## （一）调用方式
 
 /**
  * 接口：模拟接口请求或耗时操作，回调返回的情形数据
@@ -41,7 +43,7 @@ public class TreateTest {
 
 private TreateTest treateTest = new TreateTest();
 
-## 1、第一种方式
+### 1、第一种方式
 
     private void treateHandler(){
 
@@ -98,7 +100,7 @@ private TreateTest treateTest = new TreateTest();
         }
     }; 
 
-## 2、第二种方式
+### 2、第二种方式
 
 private void treateHandler(){
         //loading
@@ -121,5 +123,39 @@ private void treateHandler(){
        tvTips.setText("醒了...你睡了 " + (result/1000) + " 秒");
      
     }
+
+## （二）源码
+
+public final boolean post(Runnable r)
+
+{
+
+   return  sendMessageDelayed(getPostMessage(r), 0);
+
+}
+
+//获得了message实例，将r赋给callback,接下来还是和sendMessage一致的操作，进入sendMessageDelayed
+
+ private static Message getPostMessage(Runnable r) {
+
+    Message m = Message.obtain();
+
+    m.callback = r;
+
+    return m;
+}
+
+public final boolean sendMessageDelayed(Message msg, long delayMillis)
+{
+    if (delayMillis < 0) {
+
+        delayMillis = 0;
+
+    }
+
+    return sendMessageAtTime(msg, SystemClock.uptimeMillis() + delayMillis);
+}
+
+
 
 
