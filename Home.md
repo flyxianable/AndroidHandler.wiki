@@ -7,6 +7,7 @@ Welcome to the AndroidHandler wiki!
 /**
  * 接口：模拟接口请求或耗时操作，回调返回的情形数据
  */
+
 interface MyCallback {
     void getData(int result);
 }
@@ -14,6 +15,7 @@ interface MyCallback {
 /**
  * 模拟处理网络请求或耗时操作的类
  */
+
 public class TreateTest {
 
     public void setMyCallback(MyCallback myCallback) {
@@ -24,8 +26,11 @@ public class TreateTest {
     MyCallback myCallback;
 
     public void treateSomthing(){
+
         SystemClock.sleep(5000);
+
         if(myCallback != null){
+
             myCallback.getData(5000);
         }
     }
@@ -41,6 +46,7 @@ private TreateTest treateTest = new TreateTest();
     private void treateHandler(){
 
         //loading
+
         tvTips.setText("sleep...");
 
         treateTest.setMyCallback(this);
@@ -51,7 +57,9 @@ private TreateTest treateTest = new TreateTest();
             public void run() {
 
                 //耗时操作、联网请求等
+
                 treateTest.treateSomthing();
+
             }
         }.start();
 
