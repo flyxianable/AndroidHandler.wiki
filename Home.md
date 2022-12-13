@@ -67,21 +67,33 @@ private TreateTest treateTest = new TreateTest();
 
 
    //回调方法
+
     @Override
+
     public void getData(int result) {
+
         //通知更新UI
+
         Message msg = new Message();
+
         msg.obj = result;
+
         msg.what = 0;
+
         handler.sendMessage(msg);
+
     }  
 
    //handler处理
     Handler handler = new Handler(){
+
         @Override
         public void handleMessage(@NonNull Message msg) {
+
             super.handleMessage(msg);
+
             int result = (int)msg.obj;
+
             tvTips.setText("醒了...你睡了 " + (result/1000) + " 秒");
         }
     }; 
