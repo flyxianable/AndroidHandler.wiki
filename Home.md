@@ -2,11 +2,18 @@ Welcome to the AndroidHandler wiki!
 
 # 一、Handler机制
 
-参考：https://www.jianshu.com/p/0a94355963da
+【参考】https://www.jianshu.com/p/0a94355963da
 
-  https://blog.csdn.net/JMW1407/article/details/121966563
+      https://blog.csdn.net/JMW1407/article/details/121966563
+
+      https://juejin.cn/post/6933271311817015304
+
 
 ![image](https://user-images.githubusercontent.com/2321886/207497533-e30b8620-22bc-4be7-b7a7-d79f831577b5.png)
+
+
+![image](https://user-images.githubusercontent.com/2321886/207501212-df744277-354d-4434-99c9-ab68d6cfbe37.png)
+
 
 使用Handler方式进行异步消息处理主要由Message，Handler，MessageQueue，Looper四部分组成：
 
