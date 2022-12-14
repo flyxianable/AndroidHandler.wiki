@@ -11,9 +11,11 @@ Welcome to the AndroidHandler wiki!
 
 ![image](https://user-images.githubusercontent.com/2321886/207497533-e30b8620-22bc-4be7-b7a7-d79f831577b5.png)
 
+———————————————————————————————————————————————————————————————————————————
 
 ![image](https://user-images.githubusercontent.com/2321886/207501212-df744277-354d-4434-99c9-ab68d6cfbe37.png)
 
+—————————————————————————————————————————————————————————————————————————————
 
 使用Handler方式进行异步消息处理主要由Message，Handler，MessageQueue，Looper四部分组成：
 
@@ -24,9 +26,7 @@ Welcome to the AndroidHandler wiki!
 （3）MessageQueue，消息队列（先进先出），用于存放Handler发送的消息，一个线程只有一个消息队列。
 
 （4）Looper，可以理解为消息队列的管理者，当发现MessageQueue中存在消息，Looper就会将消息传递到handleMessage()方法中，同样，一个线程只有一个Looper。
-————————————————
-版权声明：本文为CSDN博主「JMW1407」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/JMW1407/article/details/121966563
+
 
 # 二、Handler的sendMessage和post的区别
 
