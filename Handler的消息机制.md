@@ -155,10 +155,13 @@ public final class Message implements Parcelable {
                 final long now = SystemClock.uptimeMillis();
 
                 Message prevMsg = null;
+
                 Message msg = mMessages;
 
                 if (msg != null && msg.target == null) {
+
                     // Stalled by a barrier.  Find the next asynchronous message in the queue.
+
                     do {
                         prevMsg = msg;
                         msg = msg.next;
@@ -167,9 +170,11 @@ public final class Message implements Parcelable {
                 if (msg != null) {
                     if (now < msg.when) {
                         // Next message is not ready.  Set a timeout to wake up when it is ready.
+                       // 现在的时间小于消息的执行时间，说明时间还没到，设置下次唤醒的时间
                         nextPollTimeoutMillis = (int) Math.min(msg.when - now, Integer.MAX_VALUE);
                     } else {
                         // Got a message.
+                        //取出消息交给Handler处理
                         mBlocked = false;
                         if (prevMsg != null) {
                             prevMsg.next = msg.next;
