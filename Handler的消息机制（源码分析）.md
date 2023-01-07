@@ -12,6 +12,8 @@ public final class Message implements Parcelable {
 
     public Object obj;
 
+    Handler target;
+
     ......... // 省略
 
     //单链接指针
@@ -240,6 +242,60 @@ public final class Message implements Parcelable {
     }
 
 三、Looper
+
+1、主线程的Looper已经在ActivityThread类中创建并且运行
+
+    public static void main(String[] args) {
+        // ...
+        Looper.prepareMainLooper();
+        Looper.loop();
+        throw new RuntimeException("Main thread loop unexpectedly exited");
+    }
+
+2、子线程需要自己创建Looper，并运行
+（1）构造
+private Looper(boolean quitAllowed) {
+    //初始化MessageQueue
+    mQueue = new MessageQueue(quitAllowed);
+
+    mThread = Thread.currentThread();
+}
+
+（2）使用prepare方法创建Looper
+
+private static void prepare(boolean quitAllowed) {
+    if (sThreadLocal.get() != null) {
+        throw new RuntimeException("Only one Looper may be created per thread");
+    }
+    sThreadLocal.set(new Looper(quitAllowed));
+}
+
+（3）使用looper方法使Looper跑起来。不断的从消息队列获取消息，然后分发给对应的handler处理
+
+ public static void loop() {
+
+    final Looper me = myLooper();
+    ......
+    final MessageQueue queue = me.mQueue;
+    ......
+   // for 循环一直在运行
+
+    for (;;) {
+
+        // 如果消息队列没有msg，就会阻塞在下面这句，直到消息返回
+        Message msg = queue.next(); // might block
+
+        if (msg == null) {
+            // No message indicates that the message queue is quitting.
+            return;
+        }
+        ......
+        // 从消息队列获得消息，分发给对应的handler，这里target就是handler对象
+        msg.target.dispatchMessage(msg);
+        .......
+    }
+}
+
 
 
 
