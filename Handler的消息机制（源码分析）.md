@@ -241,6 +241,31 @@ public final class Message implements Parcelable {
         }
     }
 
+3、退出方法
+
+    void quit(boolean safe) {
+        //主线程mQuitAllowed是false，不允许退出
+        if (!mQuitAllowed) {
+            throw new IllegalStateException("Main thread not allowed to quit.");
+        }
+
+        synchronized (this) {
+            if (mQuitting) {
+                return;
+            }
+            mQuitting = true;
+
+            if (safe) {
+                removeAllFutureMessagesLocked();
+            } else {
+                removeAllMessagesLocked();
+            }
+
+            // We can assume mPtr != 0 because mQuitting was previously false.
+            nativeWake(mPtr);
+        }
+    }
+
 三、Looper
 
 1、主线程的Looper已经在ActivityThread类中创建并且运行
@@ -252,8 +277,28 @@ public final class Message implements Parcelable {
         throw new RuntimeException("Main thread loop unexpectedly exited");
     }
 
+   public static void prepareMainLooper() {
+
+        //主线程Looper不能退出，quit方法会报错
+        prepare(false);
+
+        synchronized (Looper.class) {
+            if (sMainLooper != null) {
+                throw new IllegalStateException("The main Looper has already been prepared.");
+            }
+            sMainLooper = myLooper();
+        }
+    }
+
+   public void quit() {
+        mQueue.quit(false);
+    }
+
+
+
 2、子线程需要自己创建Looper，并运行
-（1）构造
+
+（1）私有构造
 private Looper(boolean quitAllowed) {
     //初始化MessageQueue
     mQueue = new MessageQueue(quitAllowed);
