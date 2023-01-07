@@ -1,3 +1,6 @@
+参考：https://www.jianshu.com/p/9d7037382f9b
+     https://blog.csdn.net/zengsidou/article/details/113781544
+
 **MessageQueue并没有真正实现一个单链接的数据结构，而是在Message增加了next指针，然后MessageQueue实现了enqueueMessage和next方法。**
 
 ## 一、Message
