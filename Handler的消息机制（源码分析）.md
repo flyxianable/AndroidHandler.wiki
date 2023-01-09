@@ -303,7 +303,9 @@ public final class Message implements Parcelable {
 2、子线程需要自己创建Looper，并运行
 
 （1）私有构造
+
 private Looper(boolean quitAllowed) {
+
     //初始化MessageQueue
     mQueue = new MessageQueue(quitAllowed);
 
@@ -313,9 +315,12 @@ private Looper(boolean quitAllowed) {
 （2）使用prepare方法创建Looper
 
 private static void prepare(boolean quitAllowed) {
+
     if (sThreadLocal.get() != null) {
+
         throw new RuntimeException("Only one Looper may be created per thread");
     }
+
     sThreadLocal.set(new Looper(quitAllowed));
 }
 
@@ -332,6 +337,7 @@ private static void prepare(boolean quitAllowed) {
     for (;;) {
 
         // 如果消息队列没有msg，就会阻塞在下面这句，直到消息返回
+
         Message msg = queue.next(); // might block
 
         if (msg == null) {
