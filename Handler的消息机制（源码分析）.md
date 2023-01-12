@@ -2,6 +2,8 @@
 
      https://blog.csdn.net/zengsidou/article/details/113781544
 
+     https://www.zhihu.com/question/34652589
+
 **MessageQueue并没有真正实现一个单链接的数据结构，而是在Message增加了next指针，然后MessageQueue实现了enqueueMessage和next方法。**
 
 ## 一、Message
@@ -245,6 +247,7 @@ public final class Message implements Parcelable {
         }
     }
 
+
 3、退出方法
 
     void quit(boolean safe) {
@@ -351,12 +354,13 @@ private static void prepare(boolean quitAllowed) {
     }
 }
 
+**Android中为什么主线程不会因为Looper.loop()里的死循环卡死？**
 
+主线程的MessageQueue没有消息时，便阻塞在loop的queue.next()中的nativePollOnce()方法里，此时主线程会释放CPU资源进入休眠状态，直到下个消息到达或者有事务发生，通过往
 
+pi[pe管道]写端写入数据来唤醒主线程工作。这里采用的epoll机制，是一种IO[多路复用]机制，可以同时监控多个描述符，当某个描述符就绪(读或写就绪)，则立刻通知相应程序进行读或写
 
-
-
-
+操作，本质同步I/O，即读写是阻塞的。 所以说，主线程大多数时候都是处于休眠状态，并不会消耗大量CPU资源。
 
 
 
