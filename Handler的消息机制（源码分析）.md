@@ -91,7 +91,7 @@ public final class Message implements Parcelable {
             boolean needWake;
 
             // 首先有一个判断，将现在队列最前面的消息跟现在将要入队的消息的执行时间做对比，
-           // 如果现在的消息时间在前面或者队列没消息，那就需要将现在这条消息直接插入到最前面。
+           // 如果这条消息时间在前面或者队列没消息，那就需要将现在这条消息直接插入到最前面。
            // p == null  队列为空
            // when == 0  消息没有延时
            // when < p.when  这条消息比mMessages的早
